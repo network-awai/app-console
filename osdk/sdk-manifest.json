@@ -1,0 +1,86 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.network-awai-app-console-v1",
+  "ontologyApiName": "networkAwaiAppConsole",
+  "ontologySha256": "acdbc075411078e10bba2d4d5a3c70a2dee310b7e4e6f6abd42d21d77be63303",
+  "ontologyMetadataSha256": "b6840ac1a004e643fda7870f32b91ccba2c43fad777a4bd46dff5c06fe5d2513",
+  "sdkTreeSha256": "adb9bae89e7043b8b7cf9dbbd306f40de724c556d26a3d32588836ea1f1cde13",
+  "fileCount": 19,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "fbd68dfb8bc8a0e4df85adc1a71445a480f67632d6c6d159ece0745f871c8f25"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "e0a6caafecba8410261e8774aca5662d981d1ee75b01b6833487f16d5b2ef1f9"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "d436e910ba165d5861d4ee3a3ba0c83311afe494bc42c34dc182d3e4e18d0ff1"
+    },
+    {
+      "path": "sdk/ontology/actions/applySeverityFilter.ts",
+      "sha256": "f9840b5d2a9fb0b7631320500380279b2dfaff6374243690af41a26755f6a4ea"
+    },
+    {
+      "path": "sdk/ontology/actions/refreshLogEntries.ts",
+      "sha256": "264c7836b59a067be114ef1538daa76f9702f4637ed0bc9b5398bfee3539a7a8"
+    },
+    {
+      "path": "sdk/ontology/actions/registerUnknownLevel.ts",
+      "sha256": "38b7f141931c05a4e277f5139623d2cb439b15f1567183b48e05e71b8b4c1b27"
+    },
+    {
+      "path": "sdk/ontology/actions/renderConsolePage.ts",
+      "sha256": "5737c5507b6ab24d0807944a25804a4e23c70b48e41a2bc2c4258a8bdc424d1e"
+    },
+    {
+      "path": "sdk/ontology/actions/runSeverityParity.ts",
+      "sha256": "f9876effc2bd00b88e5230dcd140d8ab7472ddaee3ec6671ba9392947de03d1e"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "c15fc050cf77bc06d0a308a9001a5d93d9003018f1d0a74414cd6ec2070db2e7"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "1be1215385b31c69985708ec3efaad56b0365a853dcd72cb1511a7818b1d47e8"
+    },
+    {
+      "path": "sdk/ontology/objects/ConsolePage.ts",
+      "sha256": "a7e1372f9837c441bc5c56f2ed463d0c79a6cc96f4340a2fe919b5fb8083d284"
+    },
+    {
+      "path": "sdk/ontology/objects/LogEntry.ts",
+      "sha256": "e6db715a57cf9599472ad0280260b084aa325d80b09995ab1e51164aab38482f"
+    },
+    {
+      "path": "sdk/ontology/objects/LogProvider.ts",
+      "sha256": "d2036ad353172be517105beb492906c9fe381a80c3529cc2a519bb5f2762deac"
+    },
+    {
+      "path": "sdk/ontology/objects/SeverityFilter.ts",
+      "sha256": "45499dae5aa59171dac13c0184cf63316c513b5babcdc74edf4a3391aa53b445"
+    },
+    {
+      "path": "sdk/ontology/objects/SeverityLevel.ts",
+      "sha256": "eeef4c33662013d2720b16a87c980985d9e9a1590ef2384e6cdddeef5e023c6b"
+    },
+    {
+      "path": "sdk/ontology/objects/SeverityParityCheck.ts",
+      "sha256": "f0663641767d4ef7c10de256f76421a01f7b3a5c99fd5a98262976fcb5ea0bd0"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}

@@ -1,0 +1,116 @@
+; Pure Kotoba S-form Companion Ontology for network-awai/app-console
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology network.awai.appconsoleseverity.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "network-awai/app-console")
+  (:iri-base "https://itonami.cloud/ns/app-console-severity#")
+
+  (class :app-console-severity/SeverityLevel
+    (:extends [:kotoba/Resource])
+    (:implements [:app-console-severity/DomainGovernedArtifact])
+    (:primary-key :app-console-severity/levelId)
+    (:required [:app-console-severity/levelId :app-console-severity/levelName :app-console-severity/severityRank :app-console-severity/isKnown :app-console-severity/entryId :app-console-severity/filterId :app-console-severity/checkId])
+    (:invariant "severityRank must be an integer; :error < :warn < :info in rank order, and unknown levels always rank -1")
+    (:meaning "Invariant enforcing that severity is ordered by numeric rank, not alphabetical spelling"))
+
+  (class :app-console-severity/LogEntry
+    (:extends [:kotoba/Resource])
+    (:implements [:app-console-severity/DomainGovernedArtifact])
+    (:primary-key :app-console-severity/entryId)
+    (:required [:app-console-severity/entryId :app-console-severity/timestamp :app-console-severity/sequenceNumber :app-console-severity/message :app-console-severity/sourceRef :app-console-severity/providerId])
+    (:invariant "entryId = [timestamp seq] must be unique; no two entries may share the same composite id")
+    (:meaning "Invariant ensuring that log entries sharing a millisecond timestamp are never merged"))
+
+  (class :app-console-severity/SeverityFilter
+    (:extends [:kotoba/Resource])
+    (:implements [:app-console-severity/DomainGovernedArtifact])
+    (:primary-key :app-console-severity/filterId)
+    (:required [:app-console-severity/filterId :app-console-severity/filterName :app-console-severity/minSeverityRank :app-console-severity/isActive :app-console-severity/pageId])
+    (:invariant "All actionTypes must be read-only queries or view refreshes; no mutation of persisted state is permitted")
+    (:meaning "Invariant guaranteeing that no action in this ontology performs a write effect"))
+
+  (class :app-console-severity/LogProvider
+    (:extends [:kotoba/Resource])
+    (:implements [:app-console-severity/DomainGovernedArtifact])
+    (:primary-key :app-console-severity/providerId)
+    (:required [:app-console-severity/providerId :app-console-severity/providerName :app-console-severity/capability :app-console-severity/isHostSupplied])
+    (:invariant "Entries with severityRank = -1 must be excluded from any filter whose minSeverityRank >= 0")
+    (:meaning "Invariant preventing unknown severity levels from being silently promoted to informational"))
+
+  (class :app-console-severity/ConsolePage
+    (:extends [:kotoba/Resource])
+    (:implements [:app-console-severity/DomainGovernedArtifact])
+    (:primary-key :app-console-severity/pageId)
+    (:required [:app-console-severity/pageId :app-console-severity/pageName :app-console-severity/routePath :app-console-severity/lastRenderedAt])
+    (:invariant "LogProvider.isHostSupplied must always be true; no ontology action may instantiate a provider")
+    (:meaning "Invariant ensuring that log/read capability is always host-injected, never self-provided"))
+
+  (class :app-console-severity/SeverityParityCheck
+    (:extends [:kotoba/Resource])
+    (:implements [:app-console-severity/DomainGovernedArtifact])
+    (:primary-key :app-console-severity/checkId)
+    (:required [:app-console-severity/checkId :app-console-severity/checkName :app-console-severity/passed :app-console-severity/lastRunAt])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "A test assertion verifying that severity ranking is consistent across model and WASM compilation targets."))
+
+  (relation :app-console-severity/entryHasSeverity
+    (:from :app-console-severity/LogEntry)
+    (:to :app-console-severity/SeverityLevel)
+    (:foreign-key :app-console-severity/entryId))
+
+  (relation :app-console-severity/pageUsesFilter
+    (:from :app-console-severity/ConsolePage)
+    (:to :app-console-severity/SeverityFilter)
+    (:foreign-key :app-console-severity/pageId))
+
+  (relation :app-console-severity/providerEmitsEntries
+    (:from :app-console-severity/LogProvider)
+    (:to :app-console-severity/LogEntry)
+    (:foreign-key :app-console-severity/providerId))
+
+  (relation :app-console-severity/filterAppliesToLevel
+    (:from :app-console-severity/SeverityFilter)
+    (:to :app-console-severity/SeverityLevel)
+    (:foreign-key :app-console-severity/filterId))
+
+  (relation :app-console-severity/checkValidatesParity
+    (:from :app-console-severity/SeverityParityCheck)
+    (:to :app-console-severity/SeverityLevel)
+    (:foreign-key :app-console-severity/checkId))
+
+  (action :app-console-severity/refresh-log-entries
+    (:target :app-console-severity/LogEntry)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Re-invokes the host-supplied log/read provider to fetch the latest batch of log entries."))
+
+  (action :app-console-severity/apply-severity-filter
+    (:target :app-console-severity/SeverityFilter)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Activates a severity filter on the current console view, restricting visible entries to those meeting the rank threshold."))
+
+  (action :app-console-severity/register-unknown-level
+    (:target :app-console-severity/SeverityLevel)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Records a previously unknown severity level with rank -1, preserving it without coercion to :info."))
+
+  (action :app-console-severity/run-severity-parity
+    (:target :app-console-severity/SeverityParityCheck)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Executes the severity parity test suite to verify ranking consistency between model and WASM targets."))
+
+  (action :app-console-severity/render-console-page
+    (:target :app-console-severity/ConsolePage)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Triggers a re-render of the console page using the currently active severity filter and latest log entries."))
+
+)
