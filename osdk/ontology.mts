@@ -1,9 +1,12 @@
 import {
+  type InterfaceType,
+  type ObjectType,
+  OntologyEntityTypeEnum,
   defineCreateObjectAction,
-  defineInterface,
   defineLink,
   defineObject,
-  defineSharedPropertyType,
+  importOntologyEntity,
+  importSharedPropertyType,
 } from "@osdk/maker";
 
 const str = () => ({ type: "string" as const });
@@ -31,85 +34,101 @@ const reqChoice = (values: readonly string[]) => ({
   allowedValues: oneOf(values),
 });
 
-export const sptValidationDigest = defineSharedPropertyType({
+// Canonical SharedPropertyTypes imported from com-junkawasaki/west-manifest governance-core (zero local duplication)
+export const sptValidationDigest = importSharedPropertyType({
   apiName: "validationDigest",
-  displayName: "Validation Digest",
-  type: "string",
-  description: "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
+  packageName: "gov",
+  typeHint: "string",
 });
-export const sptExecutionMode = defineSharedPropertyType({
+export const sptExecutionMode = importSharedPropertyType({
   apiName: "executionMode",
-  displayName: "Execution Mode",
-  type: "string",
-  description: "Palantir OSDK governed execution mode.",
+  packageName: "gov",
+  typeHint: "string",
 });
-export const sptEgressPermitted = defineSharedPropertyType({
+export const sptEgressPermitted = importSharedPropertyType({
   apiName: "egressPermitted",
-  displayName: "Egress Permitted",
-  type: "boolean",
-  description: "Green-Cross ADR-2608130100 egress posture (false by default).",
+  packageName: "gov",
+  typeHint: "boolean",
 });
-export const sptGovernanceStatus = defineSharedPropertyType({
+export const sptGovernanceStatus = importSharedPropertyType({
   apiName: "governanceStatus",
-  displayName: "Governance Status",
-  type: "string",
-  description: "Fail-closed OSDK governance state.",
+  packageName: "gov",
+  typeHint: "string",
 });
 
-export const domainGovernedArtifact = defineInterface({
-  apiName: "DomainGovernedArtifact",
-  displayName: "DomainGovernedArtifact",
-  description: "Common governed interface for network-awai/app-console under ADR-2608130100 and ADR-0093.",
-  properties: {
-    validationDigest: sptValidationDigest,
-    executionMode: sptExecutionMode,
-    egressPermitted: sptEgressPermitted,
-    governanceStatus: sptGovernanceStatus,
+// Canonical InterfaceType imported from west-manifest.governance-core
+export const extDomainGovernedArtifact = {
+  __type: OntologyEntityTypeEnum.INTERFACE_TYPE,
+  apiName: "gov.DomainGovernedArtifact",
+  displayMetadata: {
+    displayName: "DomainGovernedArtifact",
+    description: "Canonical governed artifact interface imported from west-manifest governance-core.",
   },
-});
+  status: { type: "active" as const },
+  extendsInterfaces: [],
+  links: [],
+  propertiesV2: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+  propertiesV3: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+} as const;
+importOntologyEntity(extDomainGovernedArtifact as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+// Canonical parent ObjectTypes imported for cross-ontology defineLink
+export const extRepositoryAnchor = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "gov.RepositoryAnchor",
+  displayName: "Repository Anchor",
+  pluralDisplayName: "Repository Anchors",
+  primaryKeyPropertyApiName: "repoId",
+  titlePropertyApiName: "repoId",
+  properties: [
+    { apiName: "repoId", type: "string", displayName: "Repository ID" },
+    { apiName: "org", type: "string", displayName: "Owned Organization" },
+    { apiName: "verificationState", type: "string", displayName: "Verification State" },
+  ],
+} as const;
+importOntologyEntity(extRepositoryAnchor as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+export const extCanonicalParent = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "oac.SekaiShushuDomain",
+  displayName: "Sekai Shushu Domain",
+  pluralDisplayName: "Sekai Shushu Domains",
+  primaryKeyPropertyApiName: "domainId",
+  titlePropertyApiName: "domainId",
+  properties: [
+    { apiName: "domainId", type: "string", displayName: "Canonical Parent ID" },
+    { apiName: "canonicalCode", type: "string", displayName: "Canonical Code" },
+  ],
+} as const;
+importOntologyEntity(extCanonicalParent as unknown as Parameters<typeof importOntologyEntity>[0]);
 
 const interfaceMapping = [
   {
-    implements: domainGovernedArtifact,
+    implements: extDomainGovernedArtifact as unknown as InterfaceType,
     propertyMapping: [
-      { interfaceProperty: "validationDigest", mapsTo: "validationDigest" },
-      { interfaceProperty: "executionMode", mapsTo: "executionMode" },
-      { interfaceProperty: "egressPermitted", mapsTo: "egressPermitted" },
-      { interfaceProperty: "governanceStatus", mapsTo: "governanceStatus" },
+      { interfaceProperty: "gov.validationDigest", mapsTo: "validationDigest" },
+      { interfaceProperty: "gov.executionMode", mapsTo: "executionMode" },
+      { interfaceProperty: "gov.egressPermitted", mapsTo: "egressPermitted" },
+      { interfaceProperty: "gov.governanceStatus", mapsTo: "governanceStatus" },
     ],
   },
 ];
-
-export const objSeverityLevel = defineObject({
-  apiName: "SeverityLevel",
-  displayName: "Severity Level",
-  pluralDisplayName: "Severity Levels",
-  description: "A named severity rank (e.g. :error, :warn, :info) with a numeric ordinal. Unknown levels rank -1 and are excluded from filters.",
-  primaryKeyPropertyApiName: "levelId",
-  titlePropertyApiName: "levelId",
-  implementsInterfaces: interfaceMapping,
-  properties: {
-    levelId: str(),
-    levelName: str(),
-    severityRank: int(),
-    isKnown: bool(),
-    entryId: str(),
-    filterId: str(),
-    checkId: str(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
-    createdAt: ts(),
-    updatedAt: ts(),
-  },
-});
 
 export const objLogEntry = defineObject({
   apiName: "LogEntry",
   displayName: "Log Entry",
   pluralDisplayName: "Log Entrys",
-  description: "A single log line emitted by a provider. Colliding timestamps are kept as separate entries via [timestamp seq] identity.",
+  description: "A single log line emitted by a provider, identified by the composite key [timestamp, seq] to preserve colliding timestamps as distinct rows.",
   primaryKeyPropertyApiName: "entryId",
   titlePropertyApiName: "entryId",
   implementsInterfaces: interfaceMapping,
@@ -118,12 +137,44 @@ export const objLogEntry = defineObject({
     timestamp: ts(),
     sequenceNumber: int(),
     message: str(),
-    sourceRef: str(),
+    severityRank: int(),
+    isFilteredOut: bool(),
     providerId: str(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    filterId: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
+    createdAt: ts(),
+    updatedAt: ts(),
+  },
+});
+
+export const objSeverityLevel = defineObject({
+  apiName: "SeverityLevel",
+  displayName: "Severity Level",
+  pluralDisplayName: "Severity Levels",
+  description: "A named severity level with a numeric rank. Severity is ranked, not spelled alphabetically; every level carries a numeric :severity.",
+  primaryKeyPropertyApiName: "levelId",
+  titlePropertyApiName: "levelId",
+  implementsInterfaces: interfaceMapping,
+  properties: {
+    levelId: str(),
+    levelName: str(),
+    numericRank: int(),
+    isKnown: bool(),
+    entryId: str(),
+    checkId: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -133,20 +184,23 @@ export const objSeverityFilter = defineObject({
   apiName: "SeverityFilter",
   displayName: "Severity Filter",
   pluralDisplayName: "Severity Filters",
-  description: "A named filter predicate over severity ranks, used to query 'warn and worse' or similar thresholds.",
+  description: "A filter configuration that selects log entries at or above a given severity rank, excluding unknown levels rather than coercing them.",
   primaryKeyPropertyApiName: "filterId",
   titlePropertyApiName: "filterId",
   implementsInterfaces: interfaceMapping,
   properties: {
     filterId: str(),
-    filterName: str(),
-    minSeverityRank: int(),
+    minRank: int(),
+    includeUnknown: bool(),
     isActive: bool(),
     pageId: str(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -156,19 +210,22 @@ export const objLogProvider = defineObject({
   apiName: "LogProvider",
   displayName: "Log Provider",
   pluralDisplayName: "Log Providers",
-  description: "The host-supplied function that provides log/read capability. Read-only by construction; no writes originate here.",
+  description: "An external source that supplies log entries to the console. The provider function is host-supplied; nothing in this repository performs the effect.",
   primaryKeyPropertyApiName: "providerId",
   titlePropertyApiName: "providerId",
   implementsInterfaces: interfaceMapping,
   properties: {
     providerId: str(),
     providerName: str(),
-    capability: str(),
-    isHostSupplied: bool(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    isActive: bool(),
+    lastRefresh: ts(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -178,19 +235,22 @@ export const objConsolePage = defineObject({
   apiName: "ConsolePage",
   displayName: "Console Page",
   pluralDisplayName: "Console Pages",
-  description: "A rendered page in the app-console UI that displays log entries filtered by severity.",
+  description: "A rendered console view that displays filtered log entries from one or more providers.",
   primaryKeyPropertyApiName: "pageId",
   titlePropertyApiName: "pageId",
   implementsInterfaces: interfaceMapping,
   properties: {
     pageId: str(),
-    pageName: str(),
-    routePath: str(),
-    lastRenderedAt: ts(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    title: str(),
+    renderCount: int(),
+    lastRendered: ts(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -200,68 +260,25 @@ export const objSeverityParityCheck = defineObject({
   apiName: "SeverityParityCheck",
   displayName: "Severity Parity Check",
   pluralDisplayName: "Severity Parity Checks",
-  description: "A test assertion verifying that severity ranking is consistent across model and WASM compilation targets.",
+  description: "A validation run that verifies severity ranking consistency between the Clojure model and the WASM-compiled console_severity module.",
   primaryKeyPropertyApiName: "checkId",
   titlePropertyApiName: "checkId",
   implementsInterfaces: interfaceMapping,
   properties: {
     checkId: str(),
-    checkName: str(),
     passed: bool(),
-    lastRunAt: ts(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    mismatchCount: int(),
+    runTimestamp: ts(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
-});
-
-export const linkEntryHasSeverity = defineLink({
-  apiName: "entryHasSeverity",
-  one: {
-    object: objLogEntry,
-    metadata: {
-      apiName: "entries",
-      displayName: "entries",
-      pluralDisplayName: "entries",
-      visibility: "NORMAL",
-    },
-  },
-  toMany: {
-    object: objSeverityLevel,
-    metadata: {
-      apiName: "severityLevel",
-      displayName: "severityLevel",
-      pluralDisplayName: "severityLevel",
-      visibility: "NORMAL",
-    },
-  },
-  manyForeignKeyProperty: "entryId",
-});
-
-export const linkPageUsesFilter = defineLink({
-  apiName: "pageUsesFilter",
-  one: {
-    object: objConsolePage,
-    metadata: {
-      apiName: "pages",
-      displayName: "pages",
-      pluralDisplayName: "pages",
-      visibility: "NORMAL",
-    },
-  },
-  toMany: {
-    object: objSeverityFilter,
-    metadata: {
-      apiName: "severityFilter",
-      displayName: "severityFilter",
-      pluralDisplayName: "severityFilter",
-      visibility: "NORMAL",
-    },
-  },
-  manyForeignKeyProperty: "pageId",
 });
 
 export const linkProviderEmitsEntries = defineLink({
@@ -269,75 +286,186 @@ export const linkProviderEmitsEntries = defineLink({
   one: {
     object: objLogProvider,
     metadata: {
-      apiName: "entries",
-      displayName: "entries",
-      pluralDisplayName: "entries",
+      apiName: "emittedEntries",
+      displayName: "emittedEntries",
+      pluralDisplayName: "emittedEntries",
       visibility: "NORMAL",
     },
   },
   toMany: {
     object: objLogEntry,
     metadata: {
-      apiName: "logProvider",
-      displayName: "logProvider",
-      pluralDisplayName: "logProvider",
+      apiName: "sourceProvider",
+      displayName: "sourceProvider",
+      pluralDisplayName: "sourceProvider",
       visibility: "NORMAL",
     },
   },
   manyForeignKeyProperty: "providerId",
 });
 
-export const linkFilterAppliesToLevel = defineLink({
-  apiName: "filterAppliesToLevel",
+export const linkEntryCarriesLevel = defineLink({
+  apiName: "entryCarriesLevel",
   one: {
-    object: objSeverityFilter,
+    object: objLogEntry,
     metadata: {
-      apiName: "levels",
-      displayName: "levels",
-      pluralDisplayName: "levels",
+      apiName: "carriedLevel",
+      displayName: "carriedLevel",
+      pluralDisplayName: "carriedLevel",
       visibility: "NORMAL",
     },
   },
   toMany: {
     object: objSeverityLevel,
     metadata: {
-      apiName: "severityLevelRef4",
-      displayName: "severityLevelRef4",
-      pluralDisplayName: "severityLevelRef4",
+      apiName: "referencingEntries",
+      displayName: "referencingEntries",
+      pluralDisplayName: "referencingEntries",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "entryId",
+});
+
+export const linkPageAppliesFilter = defineLink({
+  apiName: "pageAppliesFilter",
+  one: {
+    object: objConsolePage,
+    metadata: {
+      apiName: "appliedFilter",
+      displayName: "appliedFilter",
+      pluralDisplayName: "appliedFilter",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objSeverityFilter,
+    metadata: {
+      apiName: "filteringPages",
+      displayName: "filteringPages",
+      pluralDisplayName: "filteringPages",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "pageId",
+});
+
+export const linkFilterExcludesEntries = defineLink({
+  apiName: "filterExcludesEntries",
+  one: {
+    object: objSeverityFilter,
+    metadata: {
+      apiName: "excludedEntries",
+      displayName: "excludedEntries",
+      pluralDisplayName: "excludedEntries",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objLogEntry,
+    metadata: {
+      apiName: "filteringFilter",
+      displayName: "filteringFilter",
+      pluralDisplayName: "filteringFilter",
       visibility: "NORMAL",
     },
   },
   manyForeignKeyProperty: "filterId",
 });
 
-export const linkCheckValidatesParity = defineLink({
-  apiName: "checkValidatesParity",
+export const linkCheckValidatesLevel = defineLink({
+  apiName: "checkValidatesLevel",
   one: {
     object: objSeverityParityCheck,
     metadata: {
-      apiName: "levels",
-      displayName: "levels",
-      pluralDisplayName: "levels",
+      apiName: "validatedLevels",
+      displayName: "validatedLevels",
+      pluralDisplayName: "validatedLevels",
       visibility: "NORMAL",
     },
   },
   toMany: {
     object: objSeverityLevel,
     metadata: {
-      apiName: "severityLevelRef5",
-      displayName: "severityLevelRef5",
-      pluralDisplayName: "severityLevelRef5",
+      apiName: "validatingChecks",
+      displayName: "validatingChecks",
+      pluralDisplayName: "validatingChecks",
       visibility: "NORMAL",
     },
   },
   manyForeignKeyProperty: "checkId",
 });
 
+export const linkToRepositoryAnchor = defineLink({
+  apiName: "appConsoleSeverityToRepositoryAnchor",
+  one: {
+    object: extRepositoryAnchor as unknown as ObjectType,
+    metadata: {
+      apiName: "appConsoleSeverityGovernedRecords",
+      displayName: "appConsoleSeverityGovernedRecords",
+      pluralDisplayName: "appConsoleSeverityGovernedRecords",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objLogEntry,
+    metadata: {
+      apiName: "repositoryAnchor",
+      displayName: "repositoryAnchor",
+      pluralDisplayName: "repositoryAnchor",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "repositoryAnchorId",
+});
+
+export const linkToCanonicalParent = defineLink({
+  apiName: "appConsoleSeverityToCanonicalParent",
+  one: {
+    object: extCanonicalParent as unknown as ObjectType,
+    metadata: {
+      apiName: "appConsoleSeverityDomainItems",
+      displayName: "appConsoleSeverityDomainItems",
+      pluralDisplayName: "appConsoleSeverityDomainItems",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objLogEntry,
+    metadata: {
+      apiName: "canonicalDomain",
+      displayName: "canonicalDomain",
+      pluralDisplayName: "canonicalDomain",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "canonicalTargetId",
+});
+
+export const actionApplySeverityFilter = defineCreateObjectAction({
+  objectType: objSeverityFilter,
+  apiName: "apply-severity-filter",
+  displayName: "Apply Severity Filter",
+  description: "Activate or deactivate a severity filter, re-evaluating which log entries are visible on the console page.",
+  status: "active",
+  parameterConfiguration: {
+    filterId: reqStr(),
+    minRank: reqInt(),
+    includeUnknown: reqBool(),
+    isActive: reqBool(),
+    egressPermitted: reqBool(),
+    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
+    validationDigest: reqStr(),
+    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
+    createdAt: reqTs(),
+  },
+});
+
 export const actionRefreshLogEntries = defineCreateObjectAction({
   objectType: objLogEntry,
   apiName: "refresh-log-entries",
   displayName: "Refresh Log Entries",
-  description: "Re-invokes the host-supplied log/read provider to fetch the latest batch of log entries.",
+  description: "Pull new log entries from the active provider, preserving colliding timestamps as distinct entries via the [timestamp, seq] composite key.",
   status: "active",
   parameterConfiguration: {
     entryId: reqStr(),
@@ -352,55 +480,17 @@ export const actionRefreshLogEntries = defineCreateObjectAction({
   },
 });
 
-export const actionApplySeverityFilter = defineCreateObjectAction({
-  objectType: objSeverityFilter,
-  apiName: "apply-severity-filter",
-  displayName: "Apply Severity Filter",
-  description: "Activates a severity filter on the current console view, restricting visible entries to those meeting the rank threshold.",
-  status: "active",
-  parameterConfiguration: {
-    filterId: reqStr(),
-    filterName: reqStr(),
-    minSeverityRank: reqInt(),
-    isActive: reqBool(),
-    egressPermitted: reqBool(),
-    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
-    validationDigest: reqStr(),
-    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
-    createdAt: reqTs(),
-  },
-});
-
 export const actionRegisterUnknownLevel = defineCreateObjectAction({
   objectType: objSeverityLevel,
   apiName: "register-unknown-level",
   displayName: "Register Unknown Level",
-  description: "Records a previously unknown severity level with rank -1, preserving it without coercion to :info.",
+  description: "Register a previously unrecognized severity level, assigning it rank -1 and marking it as unknown rather than coercing it to :info.",
   status: "active",
   parameterConfiguration: {
     levelId: reqStr(),
     levelName: reqStr(),
-    severityRank: reqInt(),
+    numericRank: reqInt(),
     isKnown: reqBool(),
-    egressPermitted: reqBool(),
-    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
-    validationDigest: reqStr(),
-    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
-    createdAt: reqTs(),
-  },
-});
-
-export const actionRunSeverityParity = defineCreateObjectAction({
-  objectType: objSeverityParityCheck,
-  apiName: "run-severity-parity",
-  displayName: "Run Severity Parity Check",
-  description: "Executes the severity parity test suite to verify ranking consistency between model and WASM targets.",
-  status: "active",
-  parameterConfiguration: {
-    checkId: reqStr(),
-    checkName: reqStr(),
-    passed: reqBool(),
-    lastRunAt: reqTs(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -413,13 +503,32 @@ export const actionRenderConsolePage = defineCreateObjectAction({
   objectType: objConsolePage,
   apiName: "render-console-page",
   displayName: "Render Console Page",
-  description: "Triggers a re-render of the console page using the currently active severity filter and latest log entries.",
+  description: "Trigger a render of the console page, displaying log entries that pass the active severity filter.",
   status: "active",
   parameterConfiguration: {
     pageId: reqStr(),
-    pageName: reqStr(),
-    routePath: reqStr(),
-    lastRenderedAt: reqTs(),
+    title: reqStr(),
+    renderCount: reqInt(),
+    lastRendered: reqTs(),
+    egressPermitted: reqBool(),
+    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
+    validationDigest: reqStr(),
+    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
+    createdAt: reqTs(),
+  },
+});
+
+export const actionRunSeverityParity = defineCreateObjectAction({
+  objectType: objSeverityParityCheck,
+  apiName: "run-severity-parity",
+  displayName: "Run Severity Parity",
+  description: "Execute a parity check comparing severity rankings between the Clojure model and the WASM-compiled console_severity module.",
+  status: "active",
+  parameterConfiguration: {
+    checkId: reqStr(),
+    passed: reqBool(),
+    mismatchCount: reqInt(),
+    runTimestamp: reqTs(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),

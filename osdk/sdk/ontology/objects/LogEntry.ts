@@ -1,8 +1,11 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { SeverityLevel } from './SeverityLevel.js';
 import type { LogProvider } from './LogProvider.js';
+import type { SeverityLevel } from './SeverityLevel.js';
+import type { SeverityFilter } from './SeverityFilter.js';
+import type { RepositoryAnchor } from './RepositoryAnchor.js';
+import type { SekaiShushuDomain } from './SekaiShushuDomain.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -18,25 +21,39 @@ import type {
 
 export namespace LogEntry {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entryId'
     | 'executionMode'
+    | 'filterId'
     | 'governanceStatus'
+    | 'isFilteredOut'
     | 'message'
+    | 'ontologyVerificationState'
     | 'providerId'
+    | 'repositoryAnchorId'
     | 'sequenceNumber'
-    | 'sourceRef'
+    | 'severityRank'
     | 'timestamp'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly entries: SeverityLevel.ObjectSet;
-    readonly logProvider: $SingleLinkAccessor<LogProvider>;
+    readonly canonicalDomain: $SingleLinkAccessor<SekaiShushuDomain>;
+    readonly carriedLevel: SeverityLevel.ObjectSet;
+    readonly filteringFilter: $SingleLinkAccessor<SeverityFilter>;
+    readonly repositoryAnchor: $SingleLinkAccessor<RepositoryAnchor>;
+    readonly sourceProvider: $SingleLinkAccessor<LogProvider>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -64,9 +81,21 @@ export namespace LogEntry {
     /**
      *   property status: active
      *
+     *   display name: 'FilterId'
+     */
+    readonly filterId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'GovernanceStatus'
      */
     readonly governanceStatus: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'IsFilteredOut'
+     */
+    readonly isFilteredOut: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
@@ -76,9 +105,21 @@ export namespace LogEntry {
     /**
      *   property status: active
      *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'ProviderId'
      */
     readonly providerId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -88,9 +129,9 @@ export namespace LogEntry {
     /**
      *   property status: active
      *
-     *   display name: 'SourceRef'
+     *   display name: 'SeverityRank'
      */
-    readonly sourceRef: $PropType['string'] | undefined;
+    readonly severityRank: $PropType['integer'] | undefined;
     /**
      *   property status: active
      *
@@ -139,7 +180,7 @@ export interface LogEntry extends $ObjectTypeDefinition {
     strictProps: LogEntry.StrictProps;
     requiredProps: 'entryId';
     apiName: 'LogEntry';
-    description: 'A single log line emitted by a provider. Colliding timestamps are kept as separate entries via [timestamp seq] identity.';
+    description: 'A single log line emitted by a provider, identified by the composite key [timestamp, seq] to preserve colliding timestamps as distinct rows.';
     displayName: 'Log Entry';
     icon: {
       type: 'blueprint';
@@ -148,19 +189,28 @@ export interface LogEntry extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      entries: $ObjectMetadata.Link<SeverityLevel, true>;
-      logProvider: $ObjectMetadata.Link<LogProvider, false>;
+      canonicalDomain: $ObjectMetadata.Link<SekaiShushuDomain, false>;
+      carriedLevel: $ObjectMetadata.Link<SeverityLevel, true>;
+      filteringFilter: $ObjectMetadata.Link<SeverityFilter, false>;
+      repositoryAnchor: $ObjectMetadata.Link<RepositoryAnchor, false>;
+      sourceProvider: $ObjectMetadata.Link<LogProvider, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entryId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -188,9 +238,21 @@ export interface LogEntry extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'FilterId'
+       */
+      filterId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'GovernanceStatus'
        */
       governanceStatus: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'IsFilteredOut'
+       */
+      isFilteredOut: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -200,9 +262,21 @@ export interface LogEntry extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'ProviderId'
        */
       providerId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -212,9 +286,9 @@ export interface LogEntry extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'SourceRef'
+       *   display name: 'SeverityRank'
        */
-      sourceRef: $PropertyDef<'string', 'nullable', 'single'>;
+      severityRank: $PropertyDef<'integer', 'nullable', 'single'>;
       /**
        *   property status: active
        *
