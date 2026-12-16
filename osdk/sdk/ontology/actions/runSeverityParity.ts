@@ -11,14 +11,14 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace runSeverityParity {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    checkId: {
-      displayName: 'CheckId';
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'string';
     };
-    checkName: {
-      displayName: 'CheckName';
+    checkId: {
+      displayName: 'CheckId';
       multiplicity: false;
       nullable: false;
       type: 'string';
@@ -47,17 +47,35 @@ export namespace runSeverityParity {
       nullable: false;
       type: 'string';
     };
-    lastRunAt: {
-      displayName: 'LastRunAt';
+    mismatchCount: {
+      displayName: 'MismatchCount';
       multiplicity: false;
       nullable: false;
-      type: 'timestamp';
+      type: 'integer';
+    };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
     };
     passed: {
       displayName: 'Passed';
       multiplicity: false;
       nullable: false;
       type: 'boolean';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    runTimestamp: {
+      displayName: 'RunTimestamp';
+      multiplicity: false;
+      nullable: false;
+      type: 'timestamp';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -74,12 +92,12 @@ export namespace runSeverityParity {
   };
 
   /**
-   * Executes the severity parity test suite to verify ranking consistency between model and WASM targets.
+   * Execute a parity check comparing severity rankings between the Clojure model and the WASM-compiled console_severity module.
    */
   export interface Params {
-    readonly checkId: ActionParam.PrimitiveType<'string'>;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly checkName: ActionParam.PrimitiveType<'string'>;
+    readonly checkId: ActionParam.PrimitiveType<'string'>;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
@@ -89,9 +107,15 @@ export namespace runSeverityParity {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly lastRunAt: ActionParam.PrimitiveType<'timestamp'>;
+    readonly mismatchCount: ActionParam.PrimitiveType<'integer'>;
+
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly passed: ActionParam.PrimitiveType<'boolean'>;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly runTimestamp: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -101,7 +125,7 @@ export namespace runSeverityParity {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Executes the severity parity test suite to verify ranking consistency between model and WASM targets.
+     * Execute a parity check comparing severity rankings between the Clojure model and the WASM-compiled console_severity module.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: runSeverityParity.Params,
@@ -116,28 +140,31 @@ export namespace runSeverityParity {
 }
 
 /**
- * Executes the severity parity test suite to verify ranking consistency between model and WASM targets.
+ * Execute a parity check comparing severity rankings between the Clojure model and the WASM-compiled console_severity module.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"string">} checkId
- * @param {ActionParam.PrimitiveType<"string">} checkName
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"timestamp">} lastRunAt
+ * @param {ActionParam.PrimitiveType<"integer">} mismatchCount
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
  * @param {ActionParam.PrimitiveType<"boolean">} passed
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"timestamp">} runTimestamp
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface runSeverityParity extends ActionDefinition<runSeverityParity.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'runSeverityParity';
-    description: 'Executes the severity parity test suite to verify ranking consistency between model and WASM targets.';
-    displayName: 'Run Severity Parity Check';
+    description: 'Execute a parity check comparing severity rankings between the Clojure model and the WASM-compiled console_severity module.';
+    displayName: 'Run Severity Parity';
     modifiedEntities: {
       SeverityParityCheck: {
         created: true;

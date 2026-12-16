@@ -11,6 +11,12 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace registerUnknownLevel {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     checkId: {
       displayName: 'CheckId';
       multiplicity: false;
@@ -41,12 +47,6 @@ export namespace registerUnknownLevel {
       nullable: false;
       type: 'string';
     };
-    filterId: {
-      displayName: 'FilterId';
-      multiplicity: false;
-      nullable: true;
-      type: 'string';
-    };
     governanceStatus: {
       displayName: 'GovernanceStatus';
       multiplicity: false;
@@ -71,11 +71,23 @@ export namespace registerUnknownLevel {
       nullable: false;
       type: 'string';
     };
-    severityRank: {
-      displayName: 'SeverityRank';
+    numericRank: {
+      displayName: 'NumericRank';
       multiplicity: false;
       nullable: false;
       type: 'integer';
+    };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -92,9 +104,11 @@ export namespace registerUnknownLevel {
   };
 
   /**
-   * Records a previously unknown severity level with rank -1, preserving it without coercion to :info.
+   * Register a previously unrecognized severity level, assigning it rank -1 and marking it as unknown rather than coercing it to :info.
    */
   export interface Params {
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly checkId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
@@ -105,8 +119,6 @@ export namespace registerUnknownLevel {
 
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
-    readonly filterId?: ActionParam.PrimitiveType<'string'> | null;
-
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
     readonly isKnown: ActionParam.PrimitiveType<'boolean'>;
@@ -115,7 +127,11 @@ export namespace registerUnknownLevel {
 
     readonly levelName: ActionParam.PrimitiveType<'string'>;
 
-    readonly severityRank: ActionParam.PrimitiveType<'integer'>;
+    readonly numericRank: ActionParam.PrimitiveType<'integer'>;
+
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -125,7 +141,7 @@ export namespace registerUnknownLevel {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Records a previously unknown severity level with rank -1, preserving it without coercion to :info.
+     * Register a previously unrecognized severity level, assigning it rank -1 and marking it as unknown rather than coercing it to :info.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: registerUnknownLevel.Params,
@@ -140,30 +156,32 @@ export namespace registerUnknownLevel {
 }
 
 /**
- * Records a previously unknown severity level with rank -1, preserving it without coercion to :info.
+ * Register a previously unrecognized severity level, assigning it rank -1 and marking it as unknown rather than coercing it to :info.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"string">} [checkId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} [entryId]
  * @param {ActionParam.PrimitiveType<"string">} executionMode
- * @param {ActionParam.PrimitiveType<"string">} [filterId]
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
  * @param {ActionParam.PrimitiveType<"boolean">} isKnown
  * @param {ActionParam.PrimitiveType<"string">} levelId
  * @param {ActionParam.PrimitiveType<"string">} levelName
- * @param {ActionParam.PrimitiveType<"integer">} severityRank
+ * @param {ActionParam.PrimitiveType<"integer">} numericRank
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface registerUnknownLevel extends ActionDefinition<registerUnknownLevel.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'registerUnknownLevel';
-    description: 'Records a previously unknown severity level with rank -1, preserving it without coercion to :info.';
+    description: 'Register a previously unrecognized severity level, assigning it rank -1 and marking it as unknown rather than coercing it to :info.';
     displayName: 'Register Unknown Level';
     modifiedEntities: {
       SeverityLevel: {

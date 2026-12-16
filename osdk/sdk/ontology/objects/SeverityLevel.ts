@@ -2,7 +2,6 @@ import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { LogEntry } from './LogEntry.js';
-import type { SeverityFilter } from './SeverityFilter.js';
 import type { SeverityParityCheck } from './SeverityParityCheck.js';
 import type {
   PropertyKeys as $PropertyKeys,
@@ -19,27 +18,34 @@ import type {
 
 export namespace SeverityLevel {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'checkId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entryId'
     | 'executionMode'
-    | 'filterId'
     | 'governanceStatus'
     | 'isKnown'
     | 'levelId'
     | 'levelName'
-    | 'severityRank'
+    | 'numericRank'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly severityLevel: $SingleLinkAccessor<LogEntry>;
-    readonly severityLevelRef4: $SingleLinkAccessor<SeverityFilter>;
-    readonly severityLevelRef5: $SingleLinkAccessor<SeverityParityCheck>;
+    readonly referencingEntries: $SingleLinkAccessor<LogEntry>;
+    readonly validatingChecks: $SingleLinkAccessor<SeverityParityCheck>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -73,12 +79,6 @@ export namespace SeverityLevel {
     /**
      *   property status: active
      *
-     *   display name: 'FilterId'
-     */
-    readonly filterId: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'GovernanceStatus'
      */
     readonly governanceStatus: $PropType['string'] | undefined;
@@ -103,9 +103,21 @@ export namespace SeverityLevel {
     /**
      *   property status: active
      *
-     *   display name: 'SeverityRank'
+     *   display name: 'NumericRank'
      */
-    readonly severityRank: $PropType['integer'] | undefined;
+    readonly numericRank: $PropType['integer'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -148,7 +160,7 @@ export interface SeverityLevel extends $ObjectTypeDefinition {
     strictProps: SeverityLevel.StrictProps;
     requiredProps: 'levelId';
     apiName: 'SeverityLevel';
-    description: 'A named severity rank (e.g. :error, :warn, :info) with a numeric ordinal. Unknown levels rank -1 and are excluded from filters.';
+    description: 'A named severity level with a numeric rank. Severity is ranked, not spelled alphabetically; every level carries a numeric :severity.';
     displayName: 'Severity Level';
     icon: {
       type: 'blueprint';
@@ -157,20 +169,25 @@ export interface SeverityLevel extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      severityLevel: $ObjectMetadata.Link<LogEntry, false>;
-      severityLevelRef4: $ObjectMetadata.Link<SeverityFilter, false>;
-      severityLevelRef5: $ObjectMetadata.Link<SeverityParityCheck, false>;
+      referencingEntries: $ObjectMetadata.Link<LogEntry, false>;
+      validatingChecks: $ObjectMetadata.Link<SeverityParityCheck, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'levelId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -204,12 +221,6 @@ export interface SeverityLevel extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'FilterId'
-       */
-      filterId: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'GovernanceStatus'
        */
       governanceStatus: $PropertyDef<'string', 'nullable', 'single'>;
@@ -234,9 +245,21 @@ export interface SeverityLevel extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'SeverityRank'
+       *   display name: 'NumericRank'
        */
-      severityRank: $PropertyDef<'integer', 'nullable', 'single'>;
+      numericRank: $PropertyDef<'integer', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

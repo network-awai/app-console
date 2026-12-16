@@ -17,22 +17,31 @@ import type {
 
 export namespace ConsolePage {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'executionMode'
     | 'governanceStatus'
-    | 'lastRenderedAt'
+    | 'lastRendered'
+    | 'ontologyVerificationState'
     | 'pageId'
-    | 'pageName'
-    | 'routePath'
+    | 'renderCount'
+    | 'repositoryAnchorId'
+    | 'title'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly pages: SeverityFilter.ObjectSet;
+    readonly appliedFilter: SeverityFilter.ObjectSet;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -60,9 +69,15 @@ export namespace ConsolePage {
     /**
      *   property status: active
      *
-     *   display name: 'LastRenderedAt'
+     *   display name: 'LastRendered'
      */
-    readonly lastRenderedAt: $PropType['timestamp'] | undefined;
+    readonly lastRendered: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -72,15 +87,21 @@ export namespace ConsolePage {
     /**
      *   property status: active
      *
-     *   display name: 'PageName'
+     *   display name: 'RenderCount'
      */
-    readonly pageName: $PropType['string'] | undefined;
+    readonly renderCount: $PropType['integer'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RoutePath'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly routePath: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'Title'
+     */
+    readonly title: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -123,7 +144,7 @@ export interface ConsolePage extends $ObjectTypeDefinition {
     strictProps: ConsolePage.StrictProps;
     requiredProps: 'pageId';
     apiName: 'ConsolePage';
-    description: 'A rendered page in the app-console UI that displays log entries filtered by severity.';
+    description: 'A rendered console view that displays filtered log entries from one or more providers.';
     displayName: 'Console Page';
     icon: {
       type: 'blueprint';
@@ -132,18 +153,24 @@ export interface ConsolePage extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      pages: $ObjectMetadata.Link<SeverityFilter, true>;
+      appliedFilter: $ObjectMetadata.Link<SeverityFilter, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'pageId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -171,9 +198,15 @@ export interface ConsolePage extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'LastRenderedAt'
+       *   display name: 'LastRendered'
        */
-      lastRenderedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      lastRendered: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -183,15 +216,21 @@ export interface ConsolePage extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'PageName'
+       *   display name: 'RenderCount'
        */
-      pageName: $PropertyDef<'string', 'nullable', 'single'>;
+      renderCount: $PropertyDef<'integer', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RoutePath'
+       *   display name: 'RepositoryAnchorId'
        */
-      routePath: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'Title'
+       */
+      title: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

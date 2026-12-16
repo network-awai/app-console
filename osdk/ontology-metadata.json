@@ -2,7 +2,7 @@
   "actionTypes": {
     "apply-severity-filter": {
       "apiName": "apply-severity-filter",
-      "description": "Activates a severity filter on the current console view, restricting visible entries to those meeting the rank threshold.",
+      "description": "Activate or deactivate a severity filter, re-evaluating which log entries are visible on the console page.",
       "displayName": "Apply Severity Filter",
       "operations": [
         {
@@ -11,6 +11,15 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -65,15 +74,6 @@
           "required": true,
           "typeClasses": []
         },
-        "filterName": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "FilterName",
-          "required": true,
-          "typeClasses": []
-        },
         "governanceStatus": {
           "dataType": {
             "type": "string"
@@ -109,6 +109,15 @@
             }
           }
         },
+        "includeUnknown": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "IncludeUnknown",
+          "required": true,
+          "typeClasses": []
+        },
         "isActive": {
           "dataType": {
             "type": "boolean"
@@ -118,13 +127,22 @@
           "required": true,
           "typeClasses": []
         },
-        "minSeverityRank": {
+        "minRank": {
           "dataType": {
             "type": "integer"
           },
           "description": "",
-          "displayName": "MinSeverityRank",
+          "displayName": "MinRank",
           "required": true,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
           "typeClasses": []
         },
         "pageId": {
@@ -133,6 +151,15 @@
           },
           "description": "",
           "displayName": "PageId",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
           "required": false,
           "typeClasses": []
         },
@@ -160,7 +187,7 @@
     },
     "refresh-log-entries": {
       "apiName": "refresh-log-entries",
-      "description": "Re-invokes the host-supplied log/read provider to fetch the latest batch of log entries.",
+      "description": "Pull new log entries from the active provider, preserving colliding timestamps as distinct entries via the [timestamp, seq] composite key.",
       "displayName": "Refresh Log Entries",
       "operations": [
         {
@@ -169,6 +196,15 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -223,6 +259,15 @@
             }
           }
         },
+        "filterId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "FilterId",
+          "required": false,
+          "typeClasses": []
+        },
         "governanceStatus": {
           "dataType": {
             "type": "string"
@@ -258,6 +303,15 @@
             }
           }
         },
+        "isFilteredOut": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "IsFilteredOut",
+          "required": false,
+          "typeClasses": []
+        },
         "message": {
           "dataType": {
             "type": "string"
@@ -267,12 +321,30 @@
           "required": true,
           "typeClasses": []
         },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
         "providerId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
           "displayName": "ProviderId",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
           "required": false,
           "typeClasses": []
         },
@@ -285,12 +357,12 @@
           "required": true,
           "typeClasses": []
         },
-        "sourceRef": {
+        "severityRank": {
           "dataType": {
-            "type": "string"
+            "type": "integer"
           },
           "description": "",
-          "displayName": "SourceRef",
+          "displayName": "SeverityRank",
           "required": false,
           "typeClasses": []
         },
@@ -327,7 +399,7 @@
     },
     "register-unknown-level": {
       "apiName": "register-unknown-level",
-      "description": "Records a previously unknown severity level with rank -1, preserving it without coercion to :info.",
+      "description": "Register a previously unrecognized severity level, assigning it rank -1 and marking it as unknown rather than coercing it to :info.",
       "displayName": "Register Unknown Level",
       "operations": [
         {
@@ -336,6 +408,15 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "checkId": {
           "dataType": {
             "type": "string"
@@ -398,15 +479,6 @@
               }
             }
           }
-        },
-        "filterId": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "FilterId",
-          "required": false,
-          "typeClasses": []
         },
         "governanceStatus": {
           "dataType": {
@@ -470,13 +542,31 @@
           "required": true,
           "typeClasses": []
         },
-        "severityRank": {
+        "numericRank": {
           "dataType": {
             "type": "integer"
           },
           "description": "",
-          "displayName": "SeverityRank",
+          "displayName": "NumericRank",
           "required": true,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
           "typeClasses": []
         },
         "updatedAt": {
@@ -503,7 +593,7 @@
     },
     "render-console-page": {
       "apiName": "render-console-page",
-      "description": "Triggers a re-render of the console page using the currently active severity filter and latest log entries.",
+      "description": "Trigger a render of the console page, displaying log entries that pass the active severity filter.",
       "displayName": "Render Console Page",
       "operations": [
         {
@@ -512,6 +602,15 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -592,13 +691,22 @@
             }
           }
         },
-        "lastRenderedAt": {
+        "lastRendered": {
           "dataType": {
             "type": "timestamp"
           },
           "description": "",
-          "displayName": "LastRenderedAt",
+          "displayName": "LastRendered",
           "required": true,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
           "typeClasses": []
         },
         "pageId": {
@@ -610,21 +718,30 @@
           "required": true,
           "typeClasses": []
         },
-        "pageName": {
+        "renderCount": {
           "dataType": {
-            "type": "string"
+            "type": "integer"
           },
           "description": "",
-          "displayName": "PageName",
+          "displayName": "RenderCount",
           "required": true,
           "typeClasses": []
         },
-        "routePath": {
+        "repositoryAnchorId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "RoutePath",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "title": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "Title",
           "required": true,
           "typeClasses": []
         },
@@ -652,8 +769,8 @@
     },
     "run-severity-parity": {
       "apiName": "run-severity-parity",
-      "description": "Executes the severity parity test suite to verify ranking consistency between model and WASM targets.",
-      "displayName": "Run Severity Parity Check",
+      "description": "Execute a parity check comparing severity rankings between the Clojure model and the WASM-compiled console_severity module.",
+      "displayName": "Run Severity Parity",
       "operations": [
         {
           "objectTypeApiName": "SeverityParityCheck",
@@ -661,21 +778,21 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "checkId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
           "displayName": "CheckId",
-          "required": true,
-          "typeClasses": []
-        },
-        "checkName": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "CheckName",
           "required": true,
           "typeClasses": []
         },
@@ -759,13 +876,22 @@
             }
           }
         },
-        "lastRunAt": {
+        "mismatchCount": {
           "dataType": {
-            "type": "timestamp"
+            "type": "integer"
           },
           "description": "",
-          "displayName": "LastRunAt",
+          "displayName": "MismatchCount",
           "required": true,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
           "typeClasses": []
         },
         "passed": {
@@ -774,6 +900,24 @@
           },
           "description": "",
           "displayName": "Passed",
+          "required": true,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "runTimestamp": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "RunTimestamp",
           "required": true,
           "typeClasses": []
         },
@@ -802,117 +946,109 @@
   },
   "actionTypesFullMetadata": {},
   "interfaceTypes": {
-    "DomainGovernedArtifact": {
+    "gov.DomainGovernedArtifact": {
       "allExtendsInterfaces": [],
       "allLinks": {},
       "allProperties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "allPropertiesV2": {},
-      "apiName": "DomainGovernedArtifact",
-      "description": "Common governed interface for network-awai/app-console under ADR-2608130100 and ADR-0093.",
+      "apiName": "gov.DomainGovernedArtifact",
+      "description": "Canonical governed artifact interface imported from west-manifest governance-core.",
       "displayName": "DomainGovernedArtifact",
       "extendsInterfaces": [],
       "implementedByObjectTypes": [],
       "links": {},
       "properties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "propertiesV2": {},
-      "rid": "ri.interface.DomainGovernedArtifact"
+      "rid": "ri.interface.gov.DomainGovernedArtifact"
     }
   },
   "objectTypes": {
     "ConsolePage": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -921,10 +1057,10 @@
       },
       "linkTypes": [
         {
-          "apiName": "pages",
+          "apiName": "appliedFilter",
           "cardinality": "MANY",
-          "displayName": "pages",
-          "linkTypeRid": "ri.ConsolePage.page-uses-filter.SeverityFilter",
+          "displayName": "appliedFilter",
+          "linkTypeRid": "ri.ConsolePage.page-applies-filter.SeverityFilter",
           "objectTypeApiName": "SeverityFilter",
           "status": "ACTIVE"
         }
@@ -933,7 +1069,7 @@
         "aliases": [],
         "apiName": "ConsolePage",
         "datasources": [],
-        "description": "A rendered page in the app-console UI that displays log entries filtered by severity.",
+        "description": "A rendered console view that displays filtered log entries from one or more providers.",
         "displayName": "Console Page",
         "icon": {
           "color": "#2D72D2",
@@ -943,6 +1079,18 @@
         "pluralDisplayName": "",
         "primaryKey": "pageId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.ConsolePage.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -991,12 +1139,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "lastRenderedAt": {
+          "lastRendered": {
             "dataType": {
               "type": "timestamp"
             },
-            "displayName": "LastRenderedAt",
-            "rid": "ri.ConsolePage.lastRenderedAt",
+            "displayName": "LastRendered",
+            "rid": "ri.ConsolePage.lastRendered",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.ConsolePage.ontologyVerificationState",
             "status": {
               "type": "active"
             },
@@ -1015,24 +1175,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "pageName": {
+          "renderCount": {
             "dataType": {
-              "type": "string"
+              "type": "integer"
             },
-            "displayName": "PageName",
-            "rid": "ri.ConsolePage.pageName",
+            "displayName": "RenderCount",
+            "rid": "ri.ConsolePage.renderCount",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "routePath": {
+          "repositoryAnchorId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "RoutePath",
-            "rid": "ri.ConsolePage.routePath",
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.ConsolePage.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "title": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Title",
+            "rid": "ri.ConsolePage.title",
             "status": {
               "type": "active"
             },
@@ -1073,7 +1245,7 @@
     "LogEntry": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1082,20 +1254,47 @@
       },
       "linkTypes": [
         {
-          "apiName": "entries",
+          "apiName": "sourceProvider",
+          "cardinality": "ONE",
+          "displayName": "sourceProvider",
+          "foreignKeyPropertyApiName": "providerId",
+          "linkTypeRid": "ri.LogProvider.provider-emits-entries.LogEntry",
+          "objectTypeApiName": "LogProvider",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "carriedLevel",
           "cardinality": "MANY",
-          "displayName": "entries",
-          "linkTypeRid": "ri.LogEntry.entry-has-severity.SeverityLevel",
+          "displayName": "carriedLevel",
+          "linkTypeRid": "ri.LogEntry.entry-carries-level.SeverityLevel",
           "objectTypeApiName": "SeverityLevel",
           "status": "ACTIVE"
         },
         {
-          "apiName": "logProvider",
+          "apiName": "filteringFilter",
           "cardinality": "ONE",
-          "displayName": "logProvider",
-          "foreignKeyPropertyApiName": "providerId",
-          "linkTypeRid": "ri.LogProvider.provider-emits-entries.LogEntry",
-          "objectTypeApiName": "LogProvider",
+          "displayName": "filteringFilter",
+          "foreignKeyPropertyApiName": "filterId",
+          "linkTypeRid": "ri.SeverityFilter.filter-excludes-entries.LogEntry",
+          "objectTypeApiName": "SeverityFilter",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "repositoryAnchor",
+          "cardinality": "ONE",
+          "displayName": "repositoryAnchor",
+          "foreignKeyPropertyApiName": "repositoryAnchorId",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.app-console-severity-to-repository-anchor.LogEntry",
+          "objectTypeApiName": "gov.RepositoryAnchor",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "canonicalDomain",
+          "cardinality": "ONE",
+          "displayName": "canonicalDomain",
+          "foreignKeyPropertyApiName": "canonicalTargetId",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.app-console-severity-to-canonical-parent.LogEntry",
+          "objectTypeApiName": "oac.SekaiShushuDomain",
           "status": "ACTIVE"
         }
       ],
@@ -1103,7 +1302,7 @@
         "aliases": [],
         "apiName": "LogEntry",
         "datasources": [],
-        "description": "A single log line emitted by a provider. Colliding timestamps are kept as separate entries via [timestamp seq] identity.",
+        "description": "A single log line emitted by a provider, identified by the composite key [timestamp, seq] to preserve colliding timestamps as distinct rows.",
         "displayName": "Log Entry",
         "icon": {
           "color": "#2D72D2",
@@ -1113,6 +1312,18 @@
         "pluralDisplayName": "",
         "primaryKey": "entryId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.LogEntry.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1161,12 +1372,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "filterId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "FilterId",
+            "rid": "ri.LogEntry.filterId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "governanceStatus": {
             "dataType": {
               "type": "string"
             },
             "displayName": "GovernanceStatus",
             "rid": "ri.LogEntry.governanceStatus",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "isFilteredOut": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "IsFilteredOut",
+            "rid": "ri.LogEntry.isFilteredOut",
             "status": {
               "type": "active"
             },
@@ -1185,12 +1420,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.LogEntry.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "providerId": {
             "dataType": {
               "type": "string"
             },
             "displayName": "ProviderId",
             "rid": "ri.LogEntry.providerId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.LogEntry.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1209,12 +1468,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "sourceRef": {
+          "severityRank": {
             "dataType": {
-              "type": "string"
+              "type": "integer"
             },
-            "displayName": "SourceRef",
-            "rid": "ri.LogEntry.sourceRef",
+            "displayName": "SeverityRank",
+            "rid": "ri.LogEntry.severityRank",
             "status": {
               "type": "active"
             },
@@ -1267,7 +1526,7 @@
     "LogProvider": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1276,9 +1535,9 @@
       },
       "linkTypes": [
         {
-          "apiName": "entries",
+          "apiName": "emittedEntries",
           "cardinality": "MANY",
-          "displayName": "entries",
+          "displayName": "emittedEntries",
           "linkTypeRid": "ri.LogProvider.provider-emits-entries.LogEntry",
           "objectTypeApiName": "LogEntry",
           "status": "ACTIVE"
@@ -1288,7 +1547,7 @@
         "aliases": [],
         "apiName": "LogProvider",
         "datasources": [],
-        "description": "The host-supplied function that provides log/read capability. Read-only by construction; no writes originate here.",
+        "description": "An external source that supplies log entries to the console. The provider function is host-supplied; nothing in this repository performs the effect.",
         "displayName": "Log Provider",
         "icon": {
           "color": "#2D72D2",
@@ -1298,12 +1557,12 @@
         "pluralDisplayName": "",
         "primaryKey": "providerId",
         "properties": {
-          "capability": {
+          "canonicalTargetId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "Capability",
-            "rid": "ri.LogProvider.capability",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.LogProvider.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -1358,12 +1617,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isHostSupplied": {
+          "isActive": {
             "dataType": {
               "type": "boolean"
             },
-            "displayName": "IsHostSupplied",
-            "rid": "ri.LogProvider.isHostSupplied",
+            "displayName": "IsActive",
+            "rid": "ri.LogProvider.isActive",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "lastRefresh": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "LastRefresh",
+            "rid": "ri.LogProvider.lastRefresh",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.LogProvider.ontologyVerificationState",
             "status": {
               "type": "active"
             },
@@ -1388,6 +1671,18 @@
             },
             "displayName": "ProviderName",
             "rid": "ri.LogProvider.providerName",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.LogProvider.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1428,7 +1723,7 @@
     "SeverityFilter": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1437,20 +1732,20 @@
       },
       "linkTypes": [
         {
-          "apiName": "severityFilter",
+          "apiName": "filteringPages",
           "cardinality": "ONE",
-          "displayName": "severityFilter",
+          "displayName": "filteringPages",
           "foreignKeyPropertyApiName": "pageId",
-          "linkTypeRid": "ri.ConsolePage.page-uses-filter.SeverityFilter",
+          "linkTypeRid": "ri.ConsolePage.page-applies-filter.SeverityFilter",
           "objectTypeApiName": "ConsolePage",
           "status": "ACTIVE"
         },
         {
-          "apiName": "levels",
+          "apiName": "excludedEntries",
           "cardinality": "MANY",
-          "displayName": "levels",
-          "linkTypeRid": "ri.SeverityFilter.filter-applies-to-level.SeverityLevel",
-          "objectTypeApiName": "SeverityLevel",
+          "displayName": "excludedEntries",
+          "linkTypeRid": "ri.SeverityFilter.filter-excludes-entries.LogEntry",
+          "objectTypeApiName": "LogEntry",
           "status": "ACTIVE"
         }
       ],
@@ -1458,7 +1753,7 @@
         "aliases": [],
         "apiName": "SeverityFilter",
         "datasources": [],
-        "description": "A named filter predicate over severity ranks, used to query 'warn and worse' or similar thresholds.",
+        "description": "A filter configuration that selects log entries at or above a given severity rank, excluding unknown levels rather than coercing them.",
         "displayName": "Severity Filter",
         "icon": {
           "color": "#2D72D2",
@@ -1468,6 +1763,18 @@
         "pluralDisplayName": "",
         "primaryKey": "filterId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.SeverityFilter.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1516,24 +1823,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "filterName": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "FilterName",
-            "rid": "ri.SeverityFilter.filterName",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
           "governanceStatus": {
             "dataType": {
               "type": "string"
             },
             "displayName": "GovernanceStatus",
             "rid": "ri.SeverityFilter.governanceStatus",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "includeUnknown": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "IncludeUnknown",
+            "rid": "ri.SeverityFilter.includeUnknown",
             "status": {
               "type": "active"
             },
@@ -1552,12 +1859,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "minSeverityRank": {
+          "minRank": {
             "dataType": {
               "type": "integer"
             },
-            "displayName": "MinSeverityRank",
-            "rid": "ri.SeverityFilter.minSeverityRank",
+            "displayName": "MinRank",
+            "rid": "ri.SeverityFilter.minRank",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.SeverityFilter.ontologyVerificationState",
             "status": {
               "type": "active"
             },
@@ -1570,6 +1889,18 @@
             },
             "displayName": "PageId",
             "rid": "ri.SeverityFilter.pageId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.SeverityFilter.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1610,7 +1941,7 @@
     "SeverityLevel": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1619,29 +1950,20 @@
       },
       "linkTypes": [
         {
-          "apiName": "severityLevel",
+          "apiName": "referencingEntries",
           "cardinality": "ONE",
-          "displayName": "severityLevel",
+          "displayName": "referencingEntries",
           "foreignKeyPropertyApiName": "entryId",
-          "linkTypeRid": "ri.LogEntry.entry-has-severity.SeverityLevel",
+          "linkTypeRid": "ri.LogEntry.entry-carries-level.SeverityLevel",
           "objectTypeApiName": "LogEntry",
           "status": "ACTIVE"
         },
         {
-          "apiName": "severityLevelRef4",
+          "apiName": "validatingChecks",
           "cardinality": "ONE",
-          "displayName": "severityLevelRef4",
-          "foreignKeyPropertyApiName": "filterId",
-          "linkTypeRid": "ri.SeverityFilter.filter-applies-to-level.SeverityLevel",
-          "objectTypeApiName": "SeverityFilter",
-          "status": "ACTIVE"
-        },
-        {
-          "apiName": "severityLevelRef5",
-          "cardinality": "ONE",
-          "displayName": "severityLevelRef5",
+          "displayName": "validatingChecks",
           "foreignKeyPropertyApiName": "checkId",
-          "linkTypeRid": "ri.SeverityParityCheck.check-validates-parity.SeverityLevel",
+          "linkTypeRid": "ri.SeverityParityCheck.check-validates-level.SeverityLevel",
           "objectTypeApiName": "SeverityParityCheck",
           "status": "ACTIVE"
         }
@@ -1650,7 +1972,7 @@
         "aliases": [],
         "apiName": "SeverityLevel",
         "datasources": [],
-        "description": "A named severity rank (e.g. :error, :warn, :info) with a numeric ordinal. Unknown levels rank -1 and are excluded from filters.",
+        "description": "A named severity level with a numeric rank. Severity is ranked, not spelled alphabetically; every level carries a numeric :severity.",
         "displayName": "Severity Level",
         "icon": {
           "color": "#2D72D2",
@@ -1660,6 +1982,18 @@
         "pluralDisplayName": "",
         "primaryKey": "levelId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.SeverityLevel.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "checkId": {
             "dataType": {
               "type": "string"
@@ -1720,18 +2054,6 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "filterId": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "FilterId",
-            "rid": "ri.SeverityLevel.filterId",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
           "governanceStatus": {
             "dataType": {
               "type": "string"
@@ -1780,12 +2102,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "severityRank": {
+          "numericRank": {
             "dataType": {
               "type": "integer"
             },
-            "displayName": "SeverityRank",
-            "rid": "ri.SeverityLevel.severityRank",
+            "displayName": "NumericRank",
+            "rid": "ri.SeverityLevel.numericRank",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.SeverityLevel.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.SeverityLevel.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1826,7 +2172,7 @@
     "SeverityParityCheck": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1835,10 +2181,10 @@
       },
       "linkTypes": [
         {
-          "apiName": "levels",
+          "apiName": "validatedLevels",
           "cardinality": "MANY",
-          "displayName": "levels",
-          "linkTypeRid": "ri.SeverityParityCheck.check-validates-parity.SeverityLevel",
+          "displayName": "validatedLevels",
+          "linkTypeRid": "ri.SeverityParityCheck.check-validates-level.SeverityLevel",
           "objectTypeApiName": "SeverityLevel",
           "status": "ACTIVE"
         }
@@ -1847,7 +2193,7 @@
         "aliases": [],
         "apiName": "SeverityParityCheck",
         "datasources": [],
-        "description": "A test assertion verifying that severity ranking is consistent across model and WASM compilation targets.",
+        "description": "A validation run that verifies severity ranking consistency between the Clojure model and the WASM-compiled console_severity module.",
         "displayName": "Severity Parity Check",
         "icon": {
           "color": "#2D72D2",
@@ -1857,24 +2203,24 @@
         "pluralDisplayName": "",
         "primaryKey": "checkId",
         "properties": {
-          "checkId": {
+          "canonicalTargetId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "CheckId",
-            "rid": "ri.SeverityParityCheck.checkId",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.SeverityParityCheck.canonicalTargetId",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "checkName": {
+          "checkId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "CheckName",
-            "rid": "ri.SeverityParityCheck.checkName",
+            "displayName": "CheckId",
+            "rid": "ri.SeverityParityCheck.checkId",
             "status": {
               "type": "active"
             },
@@ -1929,12 +2275,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "lastRunAt": {
+          "mismatchCount": {
             "dataType": {
-              "type": "timestamp"
+              "type": "integer"
             },
-            "displayName": "LastRunAt",
-            "rid": "ri.SeverityParityCheck.lastRunAt",
+            "displayName": "MismatchCount",
+            "rid": "ri.SeverityParityCheck.mismatchCount",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.SeverityParityCheck.ontologyVerificationState",
             "status": {
               "type": "active"
             },
@@ -1947,6 +2305,30 @@
             },
             "displayName": "Passed",
             "rid": "ri.SeverityParityCheck.passed",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.SeverityParityCheck.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "runTimestamp": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "RunTimestamp",
+            "rid": "ri.SeverityParityCheck.runTimestamp",
             "status": {
               "type": "active"
             },
@@ -1983,54 +2365,176 @@
         "titleProperty": "checkId"
       },
       "sharedPropertyTypeMapping": {}
+    },
+    "gov.RepositoryAnchor": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "appConsoleSeverityGovernedRecords",
+          "cardinality": "MANY",
+          "displayName": "appConsoleSeverityGovernedRecords",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.app-console-severity-to-repository-anchor.LogEntry",
+          "objectTypeApiName": "LogEntry",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "gov.RepositoryAnchor",
+        "datasources": [],
+        "displayName": "Repository Anchor",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "repoId",
+        "properties": {
+          "org": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Owned Organization",
+            "rid": "ri.gov.RepositoryAnchor.org",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repoId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Repository ID",
+            "rid": "ri.gov.RepositoryAnchor.repoId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "verificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Verification State",
+            "rid": "ri.gov.RepositoryAnchor.verificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.gov.RepositoryAnchor",
+        "status": "ACTIVE",
+        "titleProperty": "repoId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "oac.SekaiShushuDomain": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "appConsoleSeverityDomainItems",
+          "cardinality": "MANY",
+          "displayName": "appConsoleSeverityDomainItems",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.app-console-severity-to-canonical-parent.LogEntry",
+          "objectTypeApiName": "LogEntry",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "oac.SekaiShushuDomain",
+        "datasources": [],
+        "displayName": "Sekai Shushu Domain",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "domainId",
+        "properties": {
+          "canonicalCode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Code",
+            "rid": "ri.oac.SekaiShushuDomain.canonicalCode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "domainId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Parent ID",
+            "rid": "ri.oac.SekaiShushuDomain.domainId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.oac.SekaiShushuDomain",
+        "status": "ACTIVE",
+        "titleProperty": "domainId"
+      },
+      "sharedPropertyTypeMapping": {}
     }
   },
   "ontology": {
     "apiName": "networkAwaiAppConsole",
-    "description": "Read-only ontology for the mokuroku-based app-console, modelling ranked log severity levels, log entries, severity filters, and the host-supplied log provider.",
-    "displayName": "App Console Severity Ontology",
+    "description": "Ontology for the app-console severity-ranked log pipeline, where severity is numeric rather than alphabetical, unknown levels rank -1, and colliding timestamps remain distinct entries.",
+    "displayName": "Console Severity Ontology",
     "rid": "ri.ontology.main.ontology.network-awai-app-console-v1"
   },
   "queryTypes": {},
   "sharedPropertyTypes": {
-    "egressPermitted": {
-      "apiName": "egressPermitted",
+    "gov.egressPermitted": {
+      "apiName": "gov.egressPermitted",
       "dataType": {
         "type": "boolean"
       },
-      "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-      "displayName": "Egress Permitted",
-      "rid": "ri.spt.egressPermitted",
+      "displayName": "gov.egressPermitted",
+      "rid": "ri.spt.gov.egressPermitted",
       "typeClasses": []
     },
-    "executionMode": {
-      "apiName": "executionMode",
+    "gov.executionMode": {
+      "apiName": "gov.executionMode",
       "dataType": {
         "type": "string"
       },
-      "description": "Palantir OSDK governed execution mode.",
-      "displayName": "Execution Mode",
-      "rid": "ri.spt.executionMode",
+      "displayName": "gov.executionMode",
+      "rid": "ri.spt.gov.executionMode",
       "typeClasses": []
     },
-    "governanceStatus": {
-      "apiName": "governanceStatus",
+    "gov.governanceStatus": {
+      "apiName": "gov.governanceStatus",
       "dataType": {
         "type": "string"
       },
-      "description": "Fail-closed OSDK governance state.",
-      "displayName": "Governance Status",
-      "rid": "ri.spt.governanceStatus",
+      "displayName": "gov.governanceStatus",
+      "rid": "ri.spt.gov.governanceStatus",
       "typeClasses": []
     },
-    "validationDigest": {
-      "apiName": "validationDigest",
+    "gov.validationDigest": {
+      "apiName": "gov.validationDigest",
       "dataType": {
         "type": "string"
       },
-      "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-      "displayName": "Validation Digest",
-      "rid": "ri.spt.validationDigest",
+      "displayName": "gov.validationDigest",
+      "rid": "ri.spt.gov.validationDigest",
       "typeClasses": []
     }
   },

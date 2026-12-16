@@ -11,6 +11,12 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace applySeverityFilter {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
@@ -35,17 +41,17 @@ export namespace applySeverityFilter {
       nullable: false;
       type: 'string';
     };
-    filterName: {
-      displayName: 'FilterName';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
     governanceStatus: {
       displayName: 'GovernanceStatus';
       multiplicity: false;
       nullable: false;
       type: 'string';
+    };
+    includeUnknown: {
+      displayName: 'IncludeUnknown';
+      multiplicity: false;
+      nullable: false;
+      type: 'boolean';
     };
     isActive: {
       displayName: 'IsActive';
@@ -53,14 +59,26 @@ export namespace applySeverityFilter {
       nullable: false;
       type: 'boolean';
     };
-    minSeverityRank: {
-      displayName: 'MinSeverityRank';
+    minRank: {
+      displayName: 'MinRank';
       multiplicity: false;
       nullable: false;
       type: 'integer';
     };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     pageId: {
       displayName: 'PageId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
       multiplicity: false;
       nullable: true;
       type: 'string';
@@ -80,9 +98,11 @@ export namespace applySeverityFilter {
   };
 
   /**
-   * Activates a severity filter on the current console view, restricting visible entries to those meeting the rank threshold.
+   * Activate or deactivate a severity filter, re-evaluating which log entries are visible on the console page.
    */
   export interface Params {
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
@@ -91,15 +111,19 @@ export namespace applySeverityFilter {
 
     readonly filterId: ActionParam.PrimitiveType<'string'>;
 
-    readonly filterName: ActionParam.PrimitiveType<'string'>;
-
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
+
+    readonly includeUnknown: ActionParam.PrimitiveType<'boolean'>;
 
     readonly isActive: ActionParam.PrimitiveType<'boolean'>;
 
-    readonly minSeverityRank: ActionParam.PrimitiveType<'integer'>;
+    readonly minRank: ActionParam.PrimitiveType<'integer'>;
+
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly pageId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -109,7 +133,7 @@ export namespace applySeverityFilter {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Activates a severity filter on the current console view, restricting visible entries to those meeting the rank threshold.
+     * Activate or deactivate a severity filter, re-evaluating which log entries are visible on the console page.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: applySeverityFilter.Params,
@@ -124,28 +148,31 @@ export namespace applySeverityFilter {
 }
 
 /**
- * Activates a severity filter on the current console view, restricting visible entries to those meeting the rank threshold.
+ * Activate or deactivate a severity filter, re-evaluating which log entries are visible on the console page.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} filterId
- * @param {ActionParam.PrimitiveType<"string">} filterName
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
+ * @param {ActionParam.PrimitiveType<"boolean">} includeUnknown
  * @param {ActionParam.PrimitiveType<"boolean">} isActive
- * @param {ActionParam.PrimitiveType<"integer">} minSeverityRank
+ * @param {ActionParam.PrimitiveType<"integer">} minRank
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
  * @param {ActionParam.PrimitiveType<"string">} [pageId]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface applySeverityFilter extends ActionDefinition<applySeverityFilter.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'applySeverityFilter';
-    description: 'Activates a severity filter on the current console view, restricting visible entries to those meeting the rank threshold.';
+    description: 'Activate or deactivate a severity filter, re-evaluating which log entries are visible on the console page.';
     displayName: 'Apply Severity Filter';
     modifiedEntities: {
       SeverityFilter: {

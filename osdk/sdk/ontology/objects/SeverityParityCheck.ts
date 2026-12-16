@@ -17,34 +17,37 @@ import type {
 
 export namespace SeverityParityCheck {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'checkId'
-    | 'checkName'
     | 'createdAt'
     | 'egressPermitted'
     | 'executionMode'
     | 'governanceStatus'
-    | 'lastRunAt'
+    | 'mismatchCount'
+    | 'ontologyVerificationState'
     | 'passed'
+    | 'repositoryAnchorId'
+    | 'runTimestamp'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly levels: SeverityLevel.ObjectSet;
+    readonly validatedLevels: SeverityLevel.ObjectSet;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'CheckId'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly checkId: $PropType['string'];
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'CheckName'
+     *   display name: 'CheckId'
      */
-    readonly checkName: $PropType['string'] | undefined;
+    readonly checkId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -72,15 +75,33 @@ export namespace SeverityParityCheck {
     /**
      *   property status: active
      *
-     *   display name: 'LastRunAt'
+     *   display name: 'MismatchCount'
      */
-    readonly lastRunAt: $PropType['timestamp'] | undefined;
+    readonly mismatchCount: $PropType['integer'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'Passed'
      */
     readonly passed: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RunTimestamp'
+     */
+    readonly runTimestamp: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -123,7 +144,7 @@ export interface SeverityParityCheck extends $ObjectTypeDefinition {
     strictProps: SeverityParityCheck.StrictProps;
     requiredProps: 'checkId';
     apiName: 'SeverityParityCheck';
-    description: 'A test assertion verifying that severity ranking is consistent across model and WASM compilation targets.';
+    description: 'A validation run that verifies severity ranking consistency between the Clojure model and the WASM-compiled console_severity module.';
     displayName: 'Severity Parity Check';
     icon: {
       type: 'blueprint';
@@ -132,13 +153,13 @@ export interface SeverityParityCheck extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      levels: $ObjectMetadata.Link<SeverityLevel, true>;
+      validatedLevels: $ObjectMetadata.Link<SeverityLevel, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'checkId';
@@ -147,15 +168,15 @@ export interface SeverityParityCheck extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'CheckId'
+       *   display name: 'CanonicalTargetId'
        */
-      checkId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'CheckName'
+       *   display name: 'CheckId'
        */
-      checkName: $PropertyDef<'string', 'nullable', 'single'>;
+      checkId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -183,15 +204,33 @@ export interface SeverityParityCheck extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'LastRunAt'
+       *   display name: 'MismatchCount'
        */
-      lastRunAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      mismatchCount: $PropertyDef<'integer', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'Passed'
        */
       passed: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RunTimestamp'
+       */
+      runTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *

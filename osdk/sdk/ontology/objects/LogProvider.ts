@@ -17,28 +17,31 @@ import type {
 
 export namespace LogProvider {
   export type PropertyKeys =
-    | 'capability'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isHostSupplied'
+    | 'isActive'
+    | 'lastRefresh'
+    | 'ontologyVerificationState'
     | 'providerId'
     | 'providerName'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly entries: LogEntry.ObjectSet;
+    readonly emittedEntries: LogEntry.ObjectSet;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'Capability'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly capability: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -66,9 +69,21 @@ export namespace LogProvider {
     /**
      *   property status: active
      *
-     *   display name: 'IsHostSupplied'
+     *   display name: 'IsActive'
      */
-    readonly isHostSupplied: $PropType['boolean'] | undefined;
+    readonly isActive: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'LastRefresh'
+     */
+    readonly lastRefresh: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -81,6 +96,12 @@ export namespace LogProvider {
      *   display name: 'ProviderName'
      */
     readonly providerName: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -123,7 +144,7 @@ export interface LogProvider extends $ObjectTypeDefinition {
     strictProps: LogProvider.StrictProps;
     requiredProps: 'providerId';
     apiName: 'LogProvider';
-    description: 'The host-supplied function that provides log/read capability. Read-only by construction; no writes originate here.';
+    description: 'An external source that supplies log entries to the console. The provider function is host-supplied; nothing in this repository performs the effect.';
     displayName: 'Log Provider';
     icon: {
       type: 'blueprint';
@@ -132,13 +153,13 @@ export interface LogProvider extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      entries: $ObjectMetadata.Link<LogEntry, true>;
+      emittedEntries: $ObjectMetadata.Link<LogEntry, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'providerId';
@@ -147,9 +168,9 @@ export interface LogProvider extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'Capability'
+       *   display name: 'CanonicalTargetId'
        */
-      capability: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -177,9 +198,21 @@ export interface LogProvider extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsHostSupplied'
+       *   display name: 'IsActive'
        */
-      isHostSupplied: $PropertyDef<'boolean', 'nullable', 'single'>;
+      isActive: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'LastRefresh'
+       */
+      lastRefresh: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -192,6 +225,12 @@ export interface LogProvider extends $ObjectTypeDefinition {
        *   display name: 'ProviderName'
        */
       providerName: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

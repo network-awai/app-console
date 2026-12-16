@@ -1,0 +1,24 @@
+; Markdown Documentation OaC Manifest for network-awai/app-console
+; Metadata + SHA-256 index only (full-text-held: false, ADR-0093 safe).
+
+(ontology network.awai.appconsoleseverity.docs
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:authority "network-awai/app-console")
+  (:imports ["lang/ontology-as-code.kotoba" "west-manifest/docs/process-cycle/ontology/oac/governance-core.kotoba"])
+  (:md-count 2)
+  (:full-text-held false)
+
+  (instance :gov/DocumentationArtifact :md/doc-1
+    (:md/path "README.md")
+    (:md/role :readme)
+    (:md/bytes 1524)
+    (:md/sha256 "d2d65c3bcafc0450cdc0e92c1b0cc5911961cb6ceef2de1568a5fe576d5900fa"))
+
+  (instance :gov/DocumentationArtifact :md/doc-2
+    (:md/path "docs/console-severity-aiueos-dapp.md")
+    (:md/role :doc)
+    (:md/bytes 2504)
+    (:md/sha256 "3e0b688d975f913fae3ddda6ddd6f67d166bc34444b4a4f07f2a4a76bf2720d4"))
+
+)

@@ -12,8 +12,10 @@ export { DomainGovernedArtifact } from './ontology/interfaces.js';
 export * as $Interfaces from './ontology/interfaces.js';
 export {
   ConsolePage,
+  RepositoryAnchor,
   LogEntry,
   LogProvider,
+  SekaiShushuDomain,
   SeverityFilter,
   SeverityLevel,
   SeverityParityCheck,
